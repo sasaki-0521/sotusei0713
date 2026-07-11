@@ -1,0 +1,141 @@
+@import url("https://use.typekit.net/yis8nkj.css");
+    
+body{
+    display: flex;
+    background-color: black;
+    height: 100vh;/*要素の高さを画面いっぱい*/
+    margin: 0;
+    justify-content: center;/*左右中央*/
+    align-items: center;/*上下中央*/
+    overflow: hidden;/*はみ出した部分を隠す*/
+}
+
+.box1 {
+    display: flex;
+    position: relative;/*現在の位置を基準にして動かす*/
+    background-color: aliceblue;
+    font-family: "bitcount-mono-single-square", sans-serif;
+    text-decoration: none;/*下線などを消す*/
+    width: 500px;
+    height: 250px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 54px;/*角を丸く*/
+    cursor: pointer;/*マウスカーソルを指の形にする*/
+    transition: 0.3s;/*アニメーションを0.3秒かけてなめらかに変化*/
+}
+
+.box1:hover {/*マウスを乗せたときに動く*/
+    border-bottom-width: 0;/*下線を消す*/
+    transform: translateY(3px);/*下に3px動かす*/
+}
+
+.box1 p{
+    font-size: 100px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;/*太文字*/
+}
+
+.image {
+    position: absolute;/*上記のposition: relative;を基準にして動かす*/
+    right: -20px;
+    top: 150px;
+    width: 200px;
+    height: 180px;
+    transform: rotate(330deg);/* ← 330度回転させる */
+    opacity: 1;/*透明度（0が見えない）*/
+    transition: opacity 0.2s ease;/*透明度を0.2秒かけてゆっくり動かす*/
+}
+
+.blue {
+    opacity: 0;/*透明度０*/
+    transform: rotate(150deg); /* ← 150度回転させる */
+    transition: opacity 0.3s ease;
+}
+
+.box1:hover .blue {
+    opacity: 1;
+}
+
+.loading-image{
+    width: 60vw;/*画面に合わせて６０％表示*/
+    height: 60vh;/*画面に合わせて６０％表示*/
+    object-fit: cover; /*縦横比を変更しない、崩れないように*/
+}
+
+#loading {
+    display: none;/*画面に表示しない*/
+    position: fixed;/*画面に固定して表示*/
+    inset: 0;/*画面いっぱいに表示、上下左右０、position:fixedがないと機能しない*/
+    background: #000;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+    gap: 20px;/*間隔を20px開ける*/
+    flex-direction: column;/*flexboxを縦並びに、row → 横並び（初期値）column → 縦並び*/
+    z-index: 9999;/*一番上に表示*/
+}
+
+.loading-text{
+    margin-top: 50px;
+    color: white;
+    font-size: 50px;
+    font-family: "bitcount-mono-single-square", sans-serif;
+}
+
+#dots{
+    display: inline-block;/*横に並べられて、大きさ（幅・高さ）も指定*/
+    width: 3ch;      /* ドット3個分の幅を固定 */
+    text-align: left;/*文字を左揃え*/
+    font-family: "bitcount-mono-single-square", sans-serif;
+}
+
+
+/* スマホ版 */
+@media screen and (max-width: 600px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    .box1 {
+        width: 82vw;
+        max-width: 500px;
+        height: 42vw;
+        max-height: 250px;
+        min-height: 170px;
+        border-radius: 40px;
+    }
+
+    .box1 p {
+        font-size: 18vw;
+    }
+
+    .image {
+        right: -12px;
+        top: 58%;
+        width: 34vw;
+        max-width: 160px;
+        height: auto;
+    }
+
+    .loading-image {
+        width: 86vw;
+        height: auto;
+        max-height: 60vh;
+    }
+
+    #loading {
+        font-size: 28px;
+        gap: 14px;
+    }
+
+    .loading-text {
+        margin-top: 24px;
+        font-size: 36px;
+    }
+}
+
+

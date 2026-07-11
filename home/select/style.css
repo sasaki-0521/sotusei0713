@@ -1,0 +1,118 @@
+@import url("https://use.typekit.net/yis8nkj.css");
+
+body{
+    display: flex;
+    margin: 0;
+    min-height: 100vh;
+    background: black;
+    justify-content: center;
+    align-items: center; 
+    font-family: "DotGothic16", sans-serif;
+}
+
+.box {
+    display: flex;
+    position: relative;
+    padding: 0 60px;
+    width: 450px;
+    height: 500px;
+    background-color: aliceblue;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+ul{
+    padding: 0;
+    margin: 0;
+}
+
+li{
+    margin: 10px 0;
+    list-style: none;/*リストの●や番号を消す*/
+}
+
+li a{
+    position: relative;
+    color: black;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+p{
+    position: relative;
+    top: 420px;
+    left: 10px;
+    font-size: 18px;
+}
+
+p:hover,
+a:hover{
+    color: #777;
+}
+
+li a::before,
+p::before{
+    position: absolute;
+    left: -35px;
+    color: brown;
+    content: "▶";/*▶を表示*/
+    transition: 0.2s;
+    opacity: 0;/*不透明度０*/
+}
+
+li a:hover::before,
+p:hover::before{
+    opacity: 1;
+}
+
+.image{
+    display: flex;
+    position: relative;
+    top: 300px;
+    left: 130px;
+    width: 100px;
+    height: 130px;
+}
+
+
+/* スマホ版 */
+@media screen and (max-width: 600px) {
+    .box {
+        width: 78vw;
+        max-width: 450px;
+        height: 72vh;
+        max-height: 500px;
+        min-height: 430px;
+        padding: 0 32px;
+        border-radius: 24px;
+    }
+
+    li {
+        margin: 12px 0;
+    }
+
+    li a {
+        font-size: 18px;
+            white-space: nowrap;
+    }
+
+    p {
+        top: 360px;
+        left: 6px;
+        font-size: 17px;
+            white-space: nowrap;
+    }
+
+    li a::before,
+    p::before {
+        left: -26px;
+    }
+
+    .image {
+        top: 265px;
+        left: 22vw;
+        width: 86px;
+        height: 112px;
+    }
+}

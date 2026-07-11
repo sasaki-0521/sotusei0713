@@ -1,0 +1,87 @@
+@import url("https://use.typekit.net/yis8nkj.css"); 
+
+body{
+    display: flex;
+    margin: 0;
+    background: black;
+    min-height: 100vh;
+    justify-content: center;
+    align-items: center; 
+    font-family: "DotGothic16", sans-serif;
+}
+
+.box {
+    display: flex;
+    position: relative;
+    padding: 0 60px;
+    background-color: aliceblue;
+    width: 450px;
+    height: 500px;
+    border-radius: 24px;
+
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.start{
+    position: relative;
+    left: 150px;
+    top: 30px;
+    text-align: center;
+    color: rgb(0, 0, 0);
+    font-size: 28px;
+}
+
+.arrow{
+    display: inline-block;
+    color: rgb(161, 39, 39);
+    animation: blink 1s infinite;/*点滅するアニメーションを繰り返す*/
+    /*blinkを1秒ごとに繰り返す*/
+}
+
+@keyframes blink{
+    0%, 100%{
+        opacity: 1;
+    }
+
+    50%{
+        opacity: 0;
+    }
+}
+
+
+/* スマホ版 */
+@media screen and (max-width: 600px) {
+    .box {
+        width: 78vw;
+        max-width: 450px;
+        height: 72vh;
+        max-height: 500px;
+        min-height: 430px;
+        padding: 0 32px;
+        border-radius: 24px;
+    }
+
+    .start {
+        left: 10px;
+        top: 30px;
+        width: 100%;
+        font-size: 0;
+        cursor: pointer;
+    }
+
+    .start .arrow {
+        font-size: 22px;
+    }
+
+    .start::after {
+        content: "クリックしてスタート";
+        font-size: 22px;
+    }
+}

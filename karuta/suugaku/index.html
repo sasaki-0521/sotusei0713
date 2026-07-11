@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英語かるた</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    
+  <div id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="menu">
+    <ul>
+      <h1>menu</h1>
+        <li><a href="../../home/select/sikisai.html">色彩検定</a></li>
+        <li><a href="../../home/select/IT.html">ITパスポート</a></li>
+        <li><a href="../../home/select/suugaku.html">数学</a></li>
+        <li><a href="../../home/select/English.html">英単語</a></li>
+        <li><a href="../../home/select/yozizyukugo.html">四字熟語</a></li>
+        <li><a href="../../home/select/kotowaza.html">ことわざ</a></li>
+        <li><a href="../../home/select/zatugaku.html">雑学</a></li>
+    </ul>
+  </nav>
+
+  <div id="countdown"></div>
+    <a href="../../home/index.html" id="topButton">➤</a>
+
+  <div id="game">
+    <div id="cards"></div>
+    <div id="question"></div>
+    <div id="wrong">×</div>
+  </div>
+
+  <div id="status">
+    <p id="score">スコア：0p</p>
+    <p id="combo">コンボ：0</p>
+    <p id="mistake">間違い：0問</p>
+    <p id="timer">時間　：0秒</p>
+  </div>
+
+  <div id="clearScreen">
+    <div class="result-box">
+      <div class="result-grid">
+        <p id="resultScore"></p>
+        <p id="resultCombo"></p>
+        <p id="resultMiss"></p>
+        <p id="resultTime"></p>
+      </div>
+
+      <p id="resultCalculation"></p>
+        <button onclick="location.reload()">もう一回</button>
+        <button onclick="location.href='../../home/index.html'">メニュー</button>
+    </div>
+  </div>
+
+  <img id="obstacle" src="../image2/enemy.png">
+
+<script src="script.js"></script>
+<script src="../script.js"></script>
+</body>
+</html>
